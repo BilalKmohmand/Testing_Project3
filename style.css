@@ -1,0 +1,53 @@
+/* Custom styles for mobile transaction app */
+
+/* Smooth scrollbar for list */
+#transactionsList::-webkit-scrollbar {
+  width: 4px;
+}
+
+#transactionsList::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 2px;
+}
+
+#transactionsList::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+#transactionsList::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animation for new transactions */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.transaction-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* PWA ready */
+@media (display-mode: standalone) {
+  body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+}
+
+/* Dark mode support (optional enhancement) */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(to bottom right, #1e293b, #334155);
+    color: white;
+  }
+  .bg-white { background-color: #334155; }
+  .text-gray-800 { color: #f1f5f9; }
+}
